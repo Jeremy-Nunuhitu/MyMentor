@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MyMentor - FindYourMentor</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Poppins', sans-serif; }
+
+    /* Simple enter/exit animations */
+    .fade-enter { opacity: 0; transform: translateY(8px); }
+    .fade-enter-active { opacity: 1; transform: translateY(0); transition: all 420ms cubic-bezier(.2,.9,.3,1); }
+    .fade-exit { opacity: 1; }
+    .fade-exit-active { opacity: 0; transform: translateY(8px); transition: all 320ms cubic-bezier(.2,.9,.3,1); }
+
+    /* Smooth scrolling for anchor links */
+    html { scroll-behavior: smooth; }
+  </style>
+</head>
+<body class="bg-gray-100 text-gray-800 flex transition-colors duration-300 dark:bg-gray-900 dark:text-gray-100">
+
+  <!-- Sidebar -->
+  <aside class="w-64 bg-white dark:bg-gray-800 h-screen shadow-xl p-6 fixed left-0 top-0 flex flex-col transition-all duration-300">
+    <h2 class="text-2xl font-bold text-blue-700 dark:text-blue-400 mb-8">Dashboard</h2>
+    <nav class="space-y-4 text-lg">
+      <a href="#home" class="nav-link block hover:text-blue-600 dark:hover:text-blue-400">Home</a>
+      <a href="#features" class="nav-link block hover:text-blue-600 dark:hover:text-blue-400">Fitur</a>
+      <a href="#courses" class="nav-link block hover:text-blue-600 dark:hover:text-blue-400">Kursus</a>
+      <a href="#mentors" class="nav-link block hover:text-blue-600 dark:hover:text-blue-400">Mentor</a>
+      <a href="#stats" class="nav-link block hover:text-blue-600 dark:hover:text-blue-400">Statistik</a>
+      <a href="#testimonials" class="nav-link block hover:text-blue-600 dark:hover:text-blue-400">Testimoni</a>
+      <a href="landing-page-login.html" class="block hover:text-blue-600 dark:hover:text-blue-400">Login</a>
+    </nav>
+
+    <!-- Dark Mode Toggle -->
+    <button id="darkToggle" class="mt-auto bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg transition">Dark Mode</button>
+  </aside>
+
+  <!-- Main Content -->
+  <div class="ml-64 w-full" id="contentArea">
+
+    <!-- Header -->
+    <header class="bg-white dark:bg-gray-800 shadow-md py-4 px-10 flex justify-between items-center transition">
+      <div class="flex items-center gap-4">
+        <h1 class="text-3xl font-bold text-blue-700 dark:text-blue-400">MyMentor</h1>
+        <span class="text-sm text-gray-500 dark:text-gray-400">— Temukan Mentor Terbaik</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <div class="text-gray-700 dark:text-gray-300 font-medium">Welcome Back!</div>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="flex flex-col md:flex-row items-center justify-between px-10 py-20">
+      <div class="max-w-xl">
+        <h1 class="text-5xl font-bold text-blue-800 dark:text-blue-300 leading-tight mb-6">Temukan Mentor Terbaik <br /> Untuk Skill Apa Pun</h1>
+        <p class="text-lg text-gray-600 dark:text-gray-300 mb-6">MyMentor menghubungkan kamu dengan mentor profesional dalam coding, musik, bahasa, bisnis, fitness, dan berbagai bidang lainnya.</p>
+        <a href="landing-page-login.html" class="bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 transition">Mulai Sekarang</a>
+      </div>
+      <img src="https://cdn-icons-png.flaticon.com/512/4712/4712101.png" class="w-96 mt-10 md:mt-0" />
+    </section>
+
+    <!-- Mentor List Section -->
+    <section id="mentors" class="py-20 px-10 bg-gray-50 dark:bg-gray-800">
+      <h2 class="text-4xl font-bold text-blue-800 dark:text-blue-300 mb-10 text-center">Daftar Mentor Lengkap</h2>
+
+      <div class="mb-6 flex justify-between items-center">
+        <div class="flex items-center gap-4">
+          <label class="text-sm text-gray-600 dark:text-gray-300">Filter:</label>
+          <select id="filterCategory" class="px-3 py-2 bg-white dark:bg-gray-700 border rounded">
+            <option value="all">Semua Kategori</option>
+            <option value="web">Web Development</option>
+            <option value="design">Design</option>
+            <option value="business">Business</option>
+            <option value="english">Bahasa</option>
+          </select>
+        </div>
+
+        <div>
+          <input id="searchInput" placeholder="Cari mentor..." class="px-3 py-2 rounded border dark:bg-gray-700" />
+        </div>
+      </div>
+
+      <div id="mentorGrid" class="grid md:grid-cols-3 gap-10">
+        <!-- Mentor cards injected by JS for easier extensibility -->
+      </div>
+
+    </section>
+
+    <!-- Statistics Section -->
+    <section id="stats" class="py-20 px-10 bg-gray-50 dark:bg-gray-800">
+      <h2 class="text-4xl font-bold text-blue-800 dark:text-blue-300 mb-12 text-center">Statistik Platform</h2>
+      <div class="grid md:grid-cols-4 gap-10 text-center">
+        <div class="bg-white dark:bg-gray-700 shadow-md p-8 rounded-xl fade-enter-active">
+          <h3 class="text-4xl font-bold text-blue-700 dark:text-blue-300">1.250+</h3>
+          <p class="text-gray-600 dark:text-gray-300 mt-2">Mentor Terdaftar</p>
+        </div>
+        <div class="bg-white dark:bg-gray-700 shadow-md p-8 rounded-xl fade-enter-active">
+          <h3 class="text-4xl font-bold text-blue-700 dark:text-blue-300">8.900+</h3>
+          <p class="text-gray-600 dark:text-gray-300 mt-2">Sesi Belajar</p>
+        </div>
+        <div class="bg-white dark:bg-gray-700 shadow-md p-8 rounded-xl fade-enter-active">
+          <h3 class="text-4xl font-bold text-blue-700 dark:text-blue-300">4.7⭐</h3>
+          <p class="text-gray-600 dark:text-gray-300 mt-2">Rating Rata-rata</p>
+        </div>
+        <div class="bg-white dark:bg-gray-700 shadow-md p-8 rounded-xl fade-enter-active">
+          <h3 class="text-4xl font-bold text-blue-700 dark:text-blue-300">12.000+</h3>
+          <p class="text-gray-600 dark:text-gray-300 mt-2">Pengguna Aktif</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="bg-white dark:bg-gray-900 py-20 px-10 text-center">
+      <h2 class="text-4xl font-bold text-blue-800 dark:text-blue-300 mb-12">Mengapa Memilih MyMentor?</h2>
+      <div class="grid md:grid-cols-3 gap-10">
+        <div class="bg-blue-50 dark:bg-gray-700 p-8 rounded-xl shadow-md fade-enter-active">
+          <h3 class="text-2xl font-semibold text-blue-700 dark:text-blue-300 mb-3">Tutor Berpengalaman</h3>
+          <p class="text-gray-700 dark:text-gray-300">Belajar langsung dari mentor yang ahli dan profesional.</p>
+        </div>
+        <div class="bg-blue-50 dark:bg-gray-700 p-8 rounded-xl shadow-md fade-enter-active">
+          <h3 class="text-2xl font-semibold text-blue-700 dark:text-blue-300 mb-3">Kategori Lengkap</h3>
+          <p class="text-gray-700 dark:text-gray-300">Mulai dari akademik, teknologi, bisnis, hingga hobi.</p>
+        </div>
+        <div class="bg-blue-50 dark:bg-gray-700 p-8 rounded-xl shadow-md fade-enter-active">
+          <h3 class="text-2xl font-semibold text-blue-700 dark:text-blue-300 mb-3">Proses Cepat</h3>
+          <p class="text-gray-700 dark:text-gray-300">Pilih mentor, tentukan jadwal, dan mulai belajar.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Courses Section -->
+    <section id="courses" class="py-20 px-10 bg-gray-50 dark:bg-gray-800">
+      <h2 class="text-4xl font-bold text-blue-800 dark:text-blue-300 mb-10 text-center">Kursus Populer</h2>
+      <div class="grid md:grid-cols-3 gap-10">
+        <div class="bg-white dark:bg-gray-700 shadow-md rounded-xl p-6 hover:scale-105 transition">
+          <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-100 mb-2">Pemrograman Web</h3>
+          <p class="text-gray-600 dark:text-gray-300 mb-4">Belajar HTML, CSS, JavaScript dari mentor profesional.</p>
+          <button class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700">Lihat Detail</button>
+        </div>
+        <div class="bg-white dark:bg-gray-700 shadow-md rounded-xl p-6 hover:scale-105 transition">
+          <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-100 mb-2">Bahasa Inggris</h3>
+          <p class="text-gray-600 dark:text-gray-300 mb-4">Upgrade speaking, listening, dan grammar kamu.</p>
+          <button class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700">Lihat Detail</button>
+        </div>
+        <div class="bg-white dark:bg-gray-700 shadow-md rounded-xl p-6 hover:scale-105 transition">
+          <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-100 mb-2">Business & Marketing</h3>
+          <p class="text-gray-600 dark:text-gray-300 mb-4">Pelajari strategi bisnis modern bersama mentor ahli.</p>
+          <button class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700">Lihat Detail</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="py-20 px-10 bg-white dark:bg-gray-900">
+      <h2 class="text-4xl font-bold text-blue-800 dark:text-blue-300 mb-10 text-center">Apa Kata Pengguna?</h2>
+      <div class="grid md:grid-cols-3 gap-10">
+        <div class="bg-blue-50 dark:bg-gray-700 p-6 rounded-xl shadow-md">
+          <p class="text-gray-700 dark:text-gray-300 italic mb-4">“Mentornya sangat membantu! Penjelasannya mudah dimengerti.”</p>
+          <h4 class="font-semibold text-blue-700 dark:text-blue-300">Aulia, Mahasiswa</h4>
+        </div>
+        <div class="bg-blue-50 dark:bg-gray-700 p-6 rounded-xl shadow-md">
+          <p class="text-gray-700 dark:text-gray-300 italic mb-4">“Belajar coding jadi lebih cepat karena dibimbing langsung.”</p>
+          <h4 class="font-semibold text-blue-700 dark:text-blue-300">Rafi, Junior Developer</h4>
+        </div>
+        <div class="bg-blue-50 dark:bg-gray-700 p-6 rounded-xl shadow-md">
+          <p class="text-gray-700 dark:text-gray-300 italic mb-4">“Platformnya bagus, mentor ramah dan profesional.”</p>
+          <h4 class="font-semibold text-blue-700 dark:text-blue-300">Mira, Freelancer</h4>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-blue-800 dark:bg-blue-900 text-white text-center py-6 mt-10">
+      © 2025 MyMentor — Platform Mentoring Digital
+    </footer>
+
+  </div>
+
+  <script>
+    // Dark mode persistence
+    const darkToggle = document.getElementById('darkToggle');
+    function setTheme(theme) {
+      if (theme === 'dark') document.documentElement.classList.add('dark');
+      else document.documentElement.classList.remove('dark');
+      localStorage.setItem('theme', theme);
+    }
+    // Initialize theme from localStorage
+    const saved = localStorage.getItem('theme') || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    setTheme(saved);
+
+    darkToggle.addEventListener('click', () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    });
+
+    // Mentor data (example) — you can replace with API data
+    const mentors = [
+      { id: 1, name: 'Andi Pratama', role: 'Web Developer', img: 'https://randomuser.me/api/portraits/men/32.jpg', category: 'web' },
+      { id: 2, name: 'Sarah Yuliana', role: 'English Tutor', img: 'https://randomuser.me/api/portraits/women/44.jpg', category: 'english' },
+      { id: 3, name: 'Budi Santoso', role: 'Business Mentor', img: 'https://randomuser.me/api/portraits/men/55.jpg', category: 'business' },
+      { id: 4, name: 'Lia Putri', role: 'UI/UX Designer', img: 'https://randomuser.me/api/portraits/women/65.jpg', category: 'design' },
+      { id: 5, name: 'Rizky H', role: 'Data Scientist', img: 'https://randomuser.me/api/portraits/men/22.jpg', category: 'web' },
+      { id: 6, name: 'Maya S', role: 'Graphic Designer', img: 'https://randomuser.me/api/portraits/women/12.jpg', category: 'design' }
+    ];
+
+    const mentorGrid = document.getElementById('mentorGrid');
+    const filterCategory = document.getElementById('filterCategory');
+    const searchInput = document.getElementById('searchInput');
+
+    function renderMentors(list) {
+      mentorGrid.innerHTML = '';
+      list.forEach(m => {
+        const card = document.createElement('div');
+        card.className = 'bg-white dark:bg-gray-700 shadow-md rounded-xl p-6 transition transform hover:scale-105 fade-enter';
+
+        card.innerHTML = `
+          <img src="${m.img}" class="rounded-xl mb-4 w-full h-64 object-cover" />
+          <h3 class="text-xl font-semibold mb-1">${m.name}</h3>
+          <p class="text-gray-600 dark:text-gray-300">${m.role}</p>
+        `;
+
+        mentorGrid.appendChild(card);
+
+        // trigger enter animation
+        requestAnimationFrame(() => {
+          card.classList.add('fade-enter-active');
+        });
+      });
+    }
+
+    // Initial render
+    renderMentors(mentors);
+
+    // Filtering
+    filterCategory.addEventListener('change', () => {
+      applyFilters();
+    });
+
+    // Search
+    searchInput.addEventListener('input', () => {
+      applyFilters();
+    });
+
+    function applyFilters() {
+      const cat = filterCategory.value;
+      const q = searchInput.value.toLowerCase().trim();
+      const filtered = mentors.filter(m => {
+        const matchCat = cat === 'all' ? true : m.category === cat;
+        const matchQ = `${m.name} ${m.role}`.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+      renderMentors(filtered);
+    }
+
+    // Small helper to highlight active sidebar link based on scroll
+    const links = document.querySelectorAll('.nav-link');
+    const sections = Array.from(document.querySelectorAll('section'));
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY + 120; // offset
+      let current = sections[0].id;
+      for (const s of sections) {
+        if (s.offsetTop <= y) current = s.id;
+      }
+      links.forEach(l => l.classList.toggle('text-blue-600', l.getAttribute('href') === '#' + current));
+    });
+
+  </script>
+</body>
+</html>

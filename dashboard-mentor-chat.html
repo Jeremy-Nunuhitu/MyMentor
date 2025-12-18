@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chat dengan Murid | Mentor</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .slide-in { animation: slideIn 0.6s ease forwards; opacity: 0; }
+    @keyframes slideIn {
+      0% { transform: translateY(40px); opacity: 0; }
+      100% { transform: translateY(0); opacity: 1; }
+    }
+  </style>
+</head>
+<body class="bg-gray-100 min-h-screen flex">
+
+  <!-- Sidebar -->
+  <aside class="w-64 bg-white shadow-xl p-6 hidden md:block">
+    <h2 class="text-2xl font-bold text-blue-600 mb-10">MyMentor</h2>
+    <nav class="space-y-4">
+      <a href="dashboard-mentor.html" class="block p-3 rounded-xl hover:bg-gray-100">Dashboard</a>
+      <a href="dashboard-mentor-jadwal.html" class="block p-3 rounded-xl hover:bg-gray-100">Jadwal Mengajar</a>
+      <a href="dashboard-mentor-daftarmurid.html" class="block p-3 rounded-xl hover:bg-gray-100">Daftar Murid</a>
+      <a href="dashboard-mentor-chat.html" class="block p-3 rounded-xl bg-blue-50 text-blue-600 font-semibold">Pesan</a>
+      <a href="dashboard-mentor-profil.html" class="block p-3 rounded-xl hover:bg-gray-100">Pengaturan Profil</a>
+      <a href="landing-page.html" class="block p-3 rounded-xl hover:bg-gray-100 text-red-600">Logout</a>
+    </nav>
+  </aside>
+
+  <!-- Chat Container -->
+  <main class="flex-1 p-6 slide-in flex flex-col">
+    <h1 class="text-3xl font-bold text-gray-800 mb-6">Chat dengan Murid</h1>
+
+    <div class="bg-white shadow-xl rounded-2xl flex flex-col h-[75vh]">
+
+      <!-- Chat Header -->
+      <div class="p-4 flex items-center gap-3 border-b">
+        <img src="Virgi JKT48 (2).jpeg" class="w-12 h-12 rounded-full object-cover" />
+        <div>
+          <h2 class="text-xl font-bold text-gray-800">Virgi</h2>
+          <p class="text-gray-500 text-sm">Online</p>
+        </div>
+      </div>
+
+      <!-- Chat Messages -->
+      <div id="chatBox" class="flex-1 overflow-y-auto p-4 space-y-4 bg-gray-50">
+        <!-- Contoh pesan murid -->
+        <div class="flex items-start gap-3">
+          <img src="Virgi JKT48 (2).jpeg" class="w-10 h-10 rounded-full" />
+          <div class="bg-white p-3 rounded-xl shadow max-w-xs">
+            <p>Halo kak! Boleh jelasin soal nomor 5?</p>
+          </div>
+        </div>
+
+        <!-- Contoh pesan mentor -->
+        <div class="flex justify-end items-start gap-3">
+          <div class="bg-blue-600 text-white p-3 rounded-xl shadow max-w-xs">
+            <p>Tentu, kirim fotonya ya biar aku lihat dulu 😊</p>
+          </div>
+          <img src="Gambar WhatsApp 2024-11-22 pukul 17.35.52_7b18c6d4.jpg" class="w-10 h-10 rounded-full" />
+        </div>
+      </div>
+
+      <!-- Input Box -->
+      <div class="p-4 border-t flex gap-3">
+        <input id="messageInput" type="text" placeholder="Tulis pesan..." class="flex-1 p-3 rounded-xl border focus:ring-2 focus:ring-blue-400" />
+        <button onclick="sendMessage()" class="px-5 py-3 bg-blue-600 text-white rounded-xl hover:bg-blue-700 transition">Kirim</button>
+      </div>
+    </div>
+  </main>
+
+<script>
+function sendMessage() {
+  const input = document.getElementById("messageInput");
+  const chatBox = document.getElementById("chatBox");
+  if (input.value.trim() === "") return;
+
+  const bubble = document.createElement("div");
+  bubble.className = "flex justify-end items-start gap-3";
+  bubble.innerHTML = `
+    <div class="bg-blue-600 text-white p-3 rounded-xl shadow max-w-xs">
+      <p>${input.value}</p>
+    </div>
+    <img src="Gambar WhatsApp 2024-11-22 pukul 17.35.52_7b18c6d4.jpg" class="w-10 h-10 rounded-full" />
+  `;
+
+  chatBox.appendChild(bubble);
+  chatBox.scrollTop = chatBox.scrollHeight;
+  input.value = "";
+}
+</script>
+
+</body>
+</html>

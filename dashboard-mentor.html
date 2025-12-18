@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard Tutor | MyMentor</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <style>
+    .slide-in { animation: slideIn 0.6s ease forwards; opacity: 0; }
+    @keyframes slideIn {
+      0% { transform: translateY(40px); opacity: 0; }
+      100% { transform: translateY(0); opacity: 1; }
+    }
+  </style>
+</head>
+<body class="bg-gray-100 min-h-screen flex">
+  <!-- Sidebar -->
+  <aside class="w-64 bg-white shadow-xl p-6 hidden md:block">
+    <h2 class="text-2xl font-bold text-blue-600 mb-10">MyMentor</h2>
+    <nav class="space-y-4">
+      <a href="#" class="block p-3 rounded-xl bg-blue-50 text-blue-600 font-semibold">Dashboard</a>
+      <a href="dashboard-mentor-jadwal.html" class="block p-3 rounded-xl hover:bg-gray-100">Jadwal Mengajar</a>
+      <a href="dashboard-mentor-daftarmurid.html" class="block p-3 rounded-xl hover:bg-gray-100">Daftar Murid</a>
+      <a href="dashboard-mentor-chat.html" class="block p-3 rounded-xl hover:bg-gray-100">Pesan</a>
+      <a href="dashboard-mentor-profil.html" class="block p-3 rounded-xl hover:bg-gray-100">Pengaturan Profil</a>
+      <a href="landing-page.html" class="block p-3 rounded-xl hover:bg-gray-100 text-red-600">Logout</a>
+    </nav>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="flex-1 p-6 slide-in">
+    <div class="flex justify-between items-center mb-8">
+      <h1 class="text-3xl font-bold text-gray-800">Dashboard Tutor</h1>
+      <div class="flex items-center space-x-3">
+        <p class="text-gray-600">Halo, Tutor!</p>
+        <img src="Gambar WhatsApp 2024-11-22 pukul 17.35.52_7b18c6d4.jpg" class="w-12 h-12 rounded-full object-cover" />
+      </div>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+      <div class="bg-white p-6 rounded-2xl shadow hover:shadow-lg transition">
+        <h3 class="text-gray-600">Total Murid</h3>
+        <p class="text-3xl font-bold text-blue-600 mt-2">12</p>
+      </div>
+      <div class="bg-white p-6 rounded-2xl shadow hover:shadow-lg transition">
+        <h3 class="text-gray-600">Jadwal Hari Ini</h3>
+        <p class="text-3xl font-bold text-green-600 mt-2">3</p>
+      </div>
+      <div class="bg-white p-6 rounded-2xl shadow hover:shadow-lg transition">
+        <h3 class="text-gray-600">Pesan Baru</h3>
+        <p class="text-3xl font-bold text-purple-600 mt-2">5</p>
+      </div>
+    </div>
+
+    <!-- Jadwal Mengajar -->
+    <section>
+      <h2 class="text-2xl font-semibold mb-4">Jadwal Mengajar Hari Ini</h2>
+      <div class="bg-white p-6 rounded-2xl shadow border-l-4 border-blue-500 mb-4">
+        <p class="text-gray-800 font-semibold">08:00 - 09:00</p>
+        <p class="text-gray-600">Matematika • Murid: Daniel</p>
+      </div>
+      <div class="bg-white p-6 rounded-2xl shadow border-l-4 border-green-500 mb-4">
+        <p class="text-gray-800 font-semibold">10:30 - 11:30</p>
+        <p class="text-gray-600">Bahasa Inggris • Murid: Flora</p>
+      </div>
+      <div class="bg-white p-6 rounded-2xl shadow border-l-4 border-purple-500 mb-4">
+        <p class="text-gray-800 font-semibold">13:00 - 14:00</p>
+        <p class="text-gray-600">Coding Dasar • Murid: Kevin</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

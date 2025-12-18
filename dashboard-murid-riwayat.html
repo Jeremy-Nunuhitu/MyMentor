@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard Murid - Riwayat Pembelajaran</title>
+
+  <!-- Font + Tailwind -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    body { font-family: 'Poppins', sans-serif; }
+    .slide-in { animation: slideIn 0.6s ease forwards; opacity: 0; }
+    @keyframes slideIn {
+      0% { transform: translateY(40px); opacity: 0; }
+      100% { transform: translateY(0); opacity: 1; }
+    }
+  </style>
+</head>
+
+<body class="bg-gray-100 min-h-screen flex">
+
+  <!-- Sidebar -->
+  <aside class="w-64 bg-white shadow-xl p-6 hidden md:block">
+    <h2 class="text-2xl font-bold text-blue-600 mb-10">MyMentor</h2>
+
+    <nav class="space-y-4">
+      <a href="dashboard-murid.html" class="block p-3 rounded-xl hover:bg-gray-100">Dashboard</a>
+      <a href="dashboard-murid-jadwal.html" class="block p-3 rounded-xl hover:bg-gray-100">Jadwal</a>
+      <a href="dashboard-murid-cari-tutor.html" class="block p-3 rounded-xl hover:bg-gray-100">Cari Tutor</a>
+      <a href="dashboard-murid-favorite.html" class="block p-3 rounded-xl hover:bg-gray-100">Mentor Favorit</a>
+      <a href="dashboard-murid-riwayat.html" class="block p-3 rounded-xl bg-blue-50 text-blue-600 font-semibold">Riwayat</a>
+      <a href="dashboard-murid-profil.html" class="block p-3 rounded-xl hover:bg-gray-100">Akun Saya</a>
+      <a href="landing-page.html" class="block p-3 rounded-xl hover:bg-gray-100 text-red-600">Logout</a>
+    </nav>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="flex-1 p-6 slide-in">
+
+    <h1 class="text-3xl font-bold text-gray-800 mb-8">Riwayat Pembelajaran</h1>
+
+    <div class="space-y-4">
+
+      <!-- Riwayat 1 -->
+      <div class="bg-white p-6 rounded-2xl shadow border-l-4 border-blue-500">
+        <p class="text-gray-800 font-semibold text-lg">10 Februari 2025</p>
+        <p class="text-gray-600 mt-1">Bahasa Inggris • Tutor: Jeremy Samosir • 08:00 - 09:00</p>
+      </div>
+
+      <!-- Riwayat 2 -->
+      <div class="bg-white p-6 rounded-2xl shadow border-l-4 border-green-500">
+        <p class="text-gray-800 font-semibold text-lg">12 Februari 2025</p>
+        <p class="text-gray-600 mt-1">Matematika • Tutor: Kevin Dengak • 14:00 - 15:00</p>
+      </div>
+
+      <!-- Riwayat 3 -->
+      <div class="bg-white p-6 rounded-2xl shadow border-l-4 border-purple-500">
+        <p class="text-gray-800 font-semibold text-lg">15 Februari 2025</p>
+        <p class="text-gray-600 mt-1">Pemrograman Dasar • Tutor: Hendrik Thonak • 10:00 - 11:00</p>
+      </div>
+
+      <!-- Riwayat 4 -->
+      <div class="bg-white p-6 rounded-2xl shadow border-l-4 border-yellow-500">
+        <p class="text-gray-800 font-semibold text-lg">18 Februari 2025</p>
+        <p class="text-gray-600 mt-1">Fisika • Tutor: Flora • 09:00 - 10:00</p>
+      </div>
+
+      <!-- Riwayat 5 -->
+      <div class="bg-white p-6 rounded-2xl shadow border-l-4 border-pink-500">
+        <p class="text-gray-800 font-semibold text-lg">20 Februari 2025</p>
+        <p class="text-gray-600 mt-1">Kimia Dasar • Tutor: Amelia • 13:00 - 14:00</p>
+      </div>
+
+      <!-- Riwayat 6 -->
+      <div class="bg-white p-6 rounded-2xl shadow border-l-4 border-indigo-500">
+        <p class="text-gray-800 font-semibold text-lg">22 Februari 2025</p>
+        <p class="text-gray-600 mt-1">Bahasa Indonesia • Tutor: Frans • 15:00 - 16:00</p>
+      </div>
+
+    </div>
+
+  </main>
+
+</body>
+</html>

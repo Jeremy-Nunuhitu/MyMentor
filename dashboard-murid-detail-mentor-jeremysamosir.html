@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Detail Mentor - Jeremy Samosir</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    body { font-family: 'Poppins', sans-serif; }
+    .slide-in { animation: slideIn 0.6s ease forwards; opacity: 0; }
+    @keyframes slideIn {
+      0% { transform: translateY(40px); opacity: 0; }
+      100% { transform: translateY(0); opacity: 1; }
+    }
+  </style>
+</head>
+
+<body class="bg-gray-100 min-h-screen flex">
+
+  <!-- Sidebar -->
+  <aside class="w-64 bg-white shadow-xl p-6 hidden md:block">
+    <h2 class="text-2xl font-bold text-blue-600 mb-10">MyMentor</h2>
+
+    <nav class="space-y-4">
+      <a href="dashboard-murid.html" class="block p-3 rounded-xl hover:bg-gray-100">Dashboard</a>
+      <a href="dashboard-murid-jadwal.html" class="block p-3 rounded-xl hover:bg-gray-100">Jadwal</a>
+      <a href="dashboard-murid-cari-tutor.html" class="block p-3 rounded-xl hover:bg-gray-100">Cari Tutor</a>
+      <a href="dashboard-murid-favorite.html" class="block p-3 rounded-xl hover:bg-gray-100">Mentor Favorit</a>
+      <a href="dashboard-murid-riwayat.html" class="block p-3 rounded-xl hover:bg-gray-100">Riwayat</a>
+      <a href="dashboard-murid-profil.html" class="block p-3 rounded-xl hover:bg-gray-100">Akun Saya</a>
+      <a href="landing-page.html" class="block p-3 rounded-xl hover:bg-gray-100 text-red-600">Logout</a>
+    </nav>
+  </aside>
+
+  <!-- Main -->
+  <main class="flex-1 p-6 slide-in">
+
+    <h1 class="text-3xl font-bold text-gray-800 mb-8">Detail Mentor</h1>
+
+    <div class="bg-white p-6 rounded-2xl shadow-xl">
+      <div class="flex items-center gap-6 mb-6">
+        <img src="image.png" class="w-32 h-32 rounded-2xl shadow-md object-cover" />
+
+        <div>
+          <h2 class="text-3xl font-bold text-blue-600">Jeremy Samosir</h2>
+          <p class="text-gray-600 mt-1 text-lg">Tutor Bahasa Inggris • ⭐ 4.9</p>
+        </div>
+      </div>
+
+      <div class="space-y-4 text-gray-700 text-lg">
+        <p><span class="font-semibold">Pengalaman:</span> 5 Tahun mengajar Bahasa Inggris tingkat SMP - SMA.</p>
+        <p><span class="font-semibold">Metode Mengajar:</span> Interaktif, fokus pada speaking practice, grammar strengthening, dan vocabulary improvement.</p>
+        <p><span class="font-semibold">Jadwal Tersedia:</span> Senin - Jumat, 08:00 - 16:00.</p>
+      </div>
+
+      <div class="flex gap-4 mt-8">
+        <a href="dashboard-murid-chat-jeremysamosir.html" class="px-6 py-3 bg-blue-600 text-white rounded-xl text-lg hover:bg-blue-700 transition">Chat dengan Mentor</a>
+        <a href="dashboard-murid-booking-sesi-jeremysamosir.html" class="px-6 py-3 bg--600 text-white rounded-xl text-lg hover:bg-green-700 transition">Booking sesi</a>
+        <button onclick="openReportModal()" class="px-6 py-3 bg-red-600 text-white rounded-xl text-lg hover:bg-red-700 transition">Laporkan</button>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Modal (hidden) -->
+  <div id="reportModal" class="fixed inset-0 bg-black bg-opacity-40 flex items-center justify-center hidden">
+    <div class="bg-white rounded-2xl p-6 w-full max-w-lg">
+      <h3 class="text-xl font-semibold mb-3">Laporkan Mentor</h3>
+      <p class="text-gray-600 mb-4">Jelaskan alasan pelaporan (mis. perilaku, materi tidak sesuai, dsb.)</p>
+      <textarea id="reportReason" class="w-full p-3 border rounded-xl mb-4" rows="4" placeholder="Detail laporan..."></textarea>
+      <div class="flex justify-end gap-3">
+        <button onclick="closeReportModal()" class="px-4 py-2 rounded-xl bg-gray-200">Batal</button>
+        <button onclick="submitReport()" class="px-4 py-2 rounded-xl bg-red-600 text-white">Kirim Laporan</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function openReportModal(){ document.getElementById('reportModal').classList.remove('hidden'); }
+    function closeReportModal(){ document.getElementById('reportModal').classList.add('hidden'); }
+    function submitReport(){
+      const reason = document.getElementById('reportReason').value.trim();
+      if(!reason){ alert('Silakan tuliskan alasan laporan.'); return; }
+      // TODO: kirim reason ke backend via fetch
+      closeReportModal();
+      alert('Laporan terkirim. Tim MyMentor akan meninjau dalam 1x24 jam.');
+    }
+  </script>
+
+</body>
+</html>

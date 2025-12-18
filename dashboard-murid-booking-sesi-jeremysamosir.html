@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Booking Sesi - Jeremy Samosir</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    body { font-family: 'Poppins', sans-serif; }
+    .slide-in { animation: slideIn 0.6s ease forwards; opacity: 0; }
+    @keyframes slideIn {
+      0% { transform: translateY(40px); opacity: 0; }
+      100% { transform: translateY(0); opacity: 1; }
+    }
+  </style>
+</head>
+
+<body class="bg-gray-100 min-h-screen flex">
+
+  <!-- Sidebar -->
+  <aside class="w-64 bg-white shadow-xl p-6 hidden md:block">
+    <h2 class="text-2xl font-bold text-blue-600 mb-10">MyMentor</h2>
+
+    <nav class="space-y-4">
+      <a href="dashboard-murid.html" class="block p-3 rounded-xl hover:bg-gray-100">Dashboard</a>
+      <a href="dashboard-murid-jadwal.html" class="block p-3 rounded-xl hover:bg-gray-100">Jadwal</a>
+      <a href="dashboard-murid-cari-tutor.html" class="block p-3 rounded-xl hover:bg-gray-100">Cari Tutor</a>
+      <a href="dashboard-murid-favorite.html" class="block p-3 rounded-xl hover:bg-gray-100">Mentor Favorit</a>
+      <a href="dashboard-murid-riwayat.html" class="block p-3 rounded-xl hover:bg-gray-100">Riwayat</a>
+      <a href="dashboard-murid-profil.html" class="block p-3 rounded-xl hover:bg-gray-100">Akun Saya</a>
+      <a href="landing-page.html" class="block p-3 rounded-xl hover:bg-gray-100 text-red-600">Logout</a>
+    </nav>
+  </aside>
+
+  <!-- Main -->
+  <main class="flex-1 p-6 slide-in">
+
+    <h1 class="text-3xl font-bold text-gray-800 mb-8">Booking Sesi</h1>
+
+    <div class="bg-white p-6 rounded-2xl shadow-xl">
+
+      <div class="flex items-center gap-6 mb-8">
+        <img src="image.png" class="w-28 h-28 rounded-xl shadow-md object-cover" />
+        <div>
+          <h2 class="text-2xl font-bold text-blue-600">Jeremy Samosir</h2>
+          <p class="text-gray-600 mt-1 text-lg">Tutor Bahasa Inggris • ⭐ 4.9</p>
+        </div>
+      </div>
+
+      <!-- FORM BOOKING -->
+      <div class="space-y-6">
+
+        <!-- Tanggal -->
+        <div>
+          <label class="text-lg font-semibold text-gray-700">Pilih Tanggal</label>
+          <input 
+            type="date" 
+            id="tanggal" 
+            class="w-full mt-2 p-3 border rounded-xl bg-gray-50">
+        </div>
+
+        <!-- JAM -->
+        <div>
+          <label class="text-lg font-semibold text-gray-700">Pilih Jam</label>
+          <select 
+            id="jam" 
+            class="w-full mt-2 p-3 border rounded-xl bg-gray-50">
+            <option value="">-- Pilih Jam --</option>
+            <option>08:00</option>
+            <option>09:00</option>
+            <option>10:00</option>
+            <option>11:00</option>
+            <option>13:00</option>
+            <option>14:00</option>
+            <option>15:00</option>
+          </select>
+        </div>
+
+        <!-- Durasi -->
+        <div>
+          <label class="text-lg font-semibold text-gray-700">Durasi Sesi</label>
+          <select 
+            id="durasi"
+            onchange="updateHarga()"
+            class="w-full mt-2 p-3 border rounded-xl bg-gray-50">
+            <option value="">-- Pilih Durasi --</option>
+            <option value="60">60 menit</option>
+            <option value="90">90 menit</option>
+          </select>
+        </div>
+
+        <!-- HARGA OTOMATIS -->
+        <div id="hargaBox" class="hidden p-4 border rounded-xl bg-blue-50">
+          <p class="text-lg text-gray-700">
+            Total Harga:
+          </p>
+          <p id="hargaText" class="text-2xl font-bold text-blue-600 mt-1">
+            Rp 0
+          </p>
+        </div>
+
+        <!-- METODE PEMBAYARAN -->
+        <div>
+          <label class="text-lg font-semibold text-gray-700">Metode Pembayaran</label>
+          
+          <div class="mt-3 space-y-3">
+
+            <label class="flex items-center gap-3 p-3 border rounded-xl hover:bg-gray-50 cursor-pointer">
+              <input type="radio" name="payment" value="Gopay" class="w-5 h-5">
+              <span class="text-lg">Gopay</span>
+            </label>
+
+            <label class="flex items-center gap-3 p-3 border rounded-xl hover:bg-gray-50 cursor-pointer">
+              <input type="radio" name="payment" value="OVO" class="w-5 h-5">
+              <span class="text-lg">OVO</span>
+            </label>
+
+            <label class="flex items-center gap-3 p-3 border rounded-xl hover:bg-gray-50 cursor-pointer">
+              <input type="radio" name="payment" value="DANA" class="w-5 h-5">
+              <span class="text-lg">DANA</span>
+            </label>
+
+            <label class="flex items-center gap-3 p-3 border rounded-xl hover:bg-gray-50 cursor-pointer">
+              <input type="radio" name="payment" value="Bank Transfer" class="w-5 h-5">
+              <span class="text-lg">Transfer Bank (BCA / BNI / Mandiri)</span>
+            </label>
+
+            <label class="flex items-center gap-3 p-3 border rounded-xl hover:bg-gray-50 cursor-pointer">
+              <input type="radio" name="payment" value="COD" class="w-5 h-5">
+              <span class="text-lg">Bayar di Tempat (COD)</span>
+            </label>
+
+          </div>
+        </div>
+
+        <!-- Catatan -->
+        <div>
+          <label class="text-lg font-semibold text-gray-700">Catatan Tambahan (Opsional)</label>
+          <textarea rows="3" id="catatan" class="w-full mt-2 p-3 border rounded-xl bg-gray-50" placeholder="Contoh: fokus pada grammar, ingin latihan speaking..."></textarea>
+        </div>
+
+        <!-- BUTTON -->
+        <button 
+          onclick="bookSession()" 
+          class="w-full py-3 bg-green-600 text-white rounded-xl text-xl hover:bg-green-700 transition">
+          Konfirmasi Booking
+        </button>
+
+      </div>
+
+    </div>
+
+  </main>
+
+  <script>
+
+    // HARGA OTOMATIS
+    function updateHarga() {
+      const durasi = document.getElementById('durasi').value;
+      const hargaBox = document.getElementById('hargaBox');
+      const hargaText = document.getElementById('hargaText');
+
+      let harga = 0;
+
+      if (durasi === "60") harga = 50000;
+      if (durasi === "90") harga = 70000;
+
+      if (durasi === "") {
+        hargaBox.classList.add("hidden");
+      } else {
+        hargaBox.classList.remove("hidden");
+        hargaText.textContent = "Rp " + harga.toLocaleString("id-ID");
+      }
+    }
+
+    function bookSession() {
+      const tanggal = document.getElementById('tanggal').value;
+      const jam = document.getElementById('jam').value;
+      const durasi = document.getElementById('durasi').value;
+      const payment = document.querySelector('input[name="payment"]:checked');
+      
+      let harga = 0;
+      if (durasi === "60") harga = 50000;
+      if (durasi === "90") harga = 70000;
+
+      if (!tanggal || !jam || !durasi) {
+        alert("Silakan pilih tanggal, jam, dan durasi sesi.");
+        return;
+      }
+
+      if (!payment) {
+        alert("Silakan pilih metode pembayaran.");
+        return;
+      }
+
+      alert(
+        "Booking berhasil!\n\n" +
+        "Tanggal: " + tanggal +
+        "\nJam: " + jam +
+        "\nDurasi: " + durasi + " menit" +
+        "\nHarga: Rp " + harga.toLocaleString("id-ID") +
+        "\nPembayaran: " + payment.value +
+        "\n\nMentor akan mengonfirmasi sesi Anda."
+      );
+
+      // TODO: kirim data ke backend nanti
+    }
+
+  </script>
+
+</body>
+</html>

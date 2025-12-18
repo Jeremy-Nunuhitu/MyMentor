@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cari Tutor - Dashboard Murid</title>
+
+  <!-- Tailwind + Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    body { font-family: 'Poppins', sans-serif; }
+    .slide-in { animation: slideIn 0.6s ease forwards; opacity: 0; }
+    @keyframes slideIn {
+      0% { transform: translateY(40px); opacity: 0; }
+      100% { transform: translateY(0); opacity: 1; }
+    }
+  </style>
+</head>
+
+<body class="bg-gray-100 min-h-screen flex">
+
+  <!-- SIDEBAR -->
+  <aside class="w-64 bg-white shadow-xl p-6 hidden md:block">
+    <h2 class="text-2xl font-bold text-blue-600 mb-10">MyMentor</h2>
+
+    <nav class="space-y-4">
+      <a href="dashboard-murid.html" class="block p-3 rounded-xl hover:bg-gray-100">Dashboard</a>
+      <a href="dashboard-murid-jadwal.html" class="block p-3 rounded-xl hover:bg-gray-100">Jadwal</a>
+      <a href="dashboard-murid-cari-tutor.html" class="block p-3 rounded-xl bg-blue-50 text-blue-600 font-semibold">Cari Tutor</a>
+      <a href="dashboard-murid-favorite.html" class="block p-3 rounded-xl hover:bg-gray-100">Mentor Favorit</a>
+      <a href="dashboard-murid-riwayat.html" class="block p-3 rounded-xl hover:bg-gray-100">Riwayat</a>
+      <a href="dashboard-murid-profil.html" class="block p-3 rounded-xl hover:bg-gray-100">Akun Saya</a>
+      <a href="landing-page.html" class="block p-3 rounded-xl hover:bg-gray-100 text-red-600">Logout</a>
+    </nav>
+  </aside>
+
+  <!-- CONTENT -->
+  <main class="flex-1 p-6 slide-in">
+
+    <h1 class="text-3xl font-bold text-gray-800 mb-8">Cari Tutor</h1>
+
+    <!-- Search Bar -->
+    <div class="mb-8">
+      <input 
+        type="text" 
+        placeholder="Cari berdasarkan nama atau mata pelajaran..."
+        class="w-full max-w-xl p-4 bg-white border rounded-2xl shadow focus:outline-none focus:ring-2 focus:ring-blue-400"
+      />
+    </div>
+
+    <!-- Tutor List -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+      <!-- Card 1 -->
+      <div class="bg-white p-6 rounded-2xl shadow hover:shadow-lg transition">
+        <div class="flex items-center gap-4">
+          <img src="https://cdn-icons-png.flaticon.com/512/1995/1995503.png" class="w-14 h-14 rounded-full object-cover">
+          <div>
+            <h3 class="text-lg font-semibold text-gray-800">Jeremy Samosir</h3>
+            <p class="text-blue-600 font-medium">Bahasa Inggris</p>
+          </div>
+        </div>
+
+        <p class="text-gray-600 mt-4 text-sm">
+          Pengalaman 3 tahun mengajar grammar & speaking. Cocok untuk persiapan ujian dan percakapan.
+        </p>
+
+        <a href="dashboard-murid-detail-mentor-jeremysamosir.html"
+           class="mt-4 inline-block bg-blue-600 text-white px-4 py-2 rounded-xl hover:bg-blue-700 transition">
+          Lihat Detail
+        </a>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="bg-white p-6 rounded-2xl shadow hover:shadow-lg transition">
+        <div class="flex items-center gap-4">
+          <img src="https://cdn-icons-png.flaticon.com/512/1995/1995572.png" class="w-14 h-14 rounded-full object-cover">
+          <div>
+            <h3 class="text-lg font-semibold text-gray-800">Kevin Dengak</h3>
+            <p class="text-green-600 font-medium">Matematika</p>
+          </div>
+        </div>
+
+        <p class="text-gray-600 mt-4 text-sm">
+          Ahli matematika dasar sampai kalkulus. Mengajar dengan metode mudah dipahami.
+        </p>
+
+        <a href="dashboard-murid-detail-mentor.html"
+           class="mt-4 inline-block bg-blue-600 text-white px-4 py-2 rounded-xl hover:bg-blue-700 transition">
+          Lihat Detail
+        </a>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="bg-white p-6 rounded-2xl shadow hover:shadow-lg transition">
+        <div class="flex items-center gap-4">
+          <img src="https://cdn-icons-png.flaticon.com/512/1995/1995579.png" class="w-14 h-14 rounded-full object-cover">
+          <div>
+            <h3 class="text-lg font-semibold text-gray-800">Hendrik Thonak</h3>
+            <p class="text-purple-600 font-medium">Pemrograman</p>
+          </div>
+        </div>
+
+        <p class="text-gray-600 mt-4 text-sm">
+          Tutor coding untuk pemula – HTML, CSS, JavaScript, Python, dan algoritma.
+        </p>
+
+        <a href="dashboard-murid-detail-mentor.html"
+           class="mt-4 inline-block bg-blue-600 text-white px-4 py-2 rounded-xl hover:bg-blue-700 transition">
+          Lihat Detail
+        </a>
+      </div>
+
+    </div>
+
+  </main>
+
+</body>
+</html>

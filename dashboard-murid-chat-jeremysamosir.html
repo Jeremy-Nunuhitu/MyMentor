@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chat — Jeremy Samosir</title>
+
+  <!-- Font + Tailwind -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    body { font-family: 'Poppins', sans-serif; }
+    .slide-in { animation: slideIn 0.6s ease forwards; opacity: 0; }
+    @keyframes slideIn {
+      0% { transform: translateY(40px); opacity: 0; }
+      100% { transform: translateY(0); opacity: 1; }
+    }
+    /* small scrollbar styling for chat box */
+    .chat-scroll::-webkit-scrollbar { width: 8px; }
+    .chat-scroll::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.08); border-radius: 8px; }
+  </style>
+</head>
+
+<body class="bg-gray-100 min-h-screen flex">
+
+  <!-- Sidebar (matching other pages) -->
+  <aside class="w-64 bg-white shadow-xl p-6 hidden md:block">
+    <h2 class="text-2xl font-bold text-blue-600 mb-10">MyMentor</h2>
+
+    <nav class="space-y-4">
+      <a href="dashboard-murid.html" class="block p-3 rounded-xl hover:bg-gray-100">Dashboard</a>
+      <a href="dashboard-murid-jadwal.html" class="block p-3 rounded-xl hover:bg-gray-100">Jadwal</a>
+      <a href="dashboard-murid-cari-tutor.html" class="block p-3 rounded-xl hover:bg-gray-100">Cari Tutor</a>
+      <a href="dashboard-murid-favorite.html" class="block p-3 rounded-xl hover:bg-gray-100">Mentor Favorit</a>
+      <a href="dashboard-murid-riwayat.html" class="block p-3 rounded-xl hover:bg-gray-100">Riwayat</a>
+      <a href="dashboard-murid-profil.html" class="block p-3 rounded-xl hover:bg-gray-100">Akun Saya</a>
+      <a href="landing-page.html" class="block p-3 rounded-xl hover:bg-gray-100 text-red-600">Logout</a>
+    </nav>
+  </aside>
+
+  <!-- Main -->
+  <main class="flex-1 p-6 slide-in">
+
+    <div class="max-w-4xl mx-auto bg-white rounded-2xl shadow-xl flex flex-col h-[80vh]">
+
+      <!-- Header -->
+      <div class="flex items-center gap-4 p-4 border-b">
+        <img src="image.png" class="w-14 h-14 rounded-2xl object-cover" alt="Jeremy" />
+        <div>
+          <h2 class="text-lg font-semibold text-gray-800">Jeremy Samosir</h2>
+          <p class="text-sm text-gray-500">Tutor Matematika • Online</p>
+        </div>
+        <div class="ml-auto text-sm text-gray-500">Terhubung</div>
+      </div>
+
+      <!-- Messages -->
+      <div id="messages" class="flex-1 p-4 overflow-y-auto space-y-4 chat-scroll bg-gray-50">
+
+        <!-- Mentor -->
+        <div class="flex items-start gap-3">
+          <img src="image.png" class="w-10 h-10 rounded-2xl object-cover" alt="mentor" />
+          <div class="bg-white p-3 rounded-2xl shadow max-w-xs">
+            <p>Halo! Ada materi yang ingin kamu tanyakan hari ini?</p>
+            <span class="text-xs text-gray-400 block mt-1">09:02</span>
+          </div>
+        </div>
+
+        <!-- Murid -->
+        <div class="flex items-start gap-3 justify-end">
+          <div class="bg-blue-600 text-white p-3 rounded-2xl shadow max-w-xs">
+            <p>Iya kak, saya mau tanya tentang persamaan kuadrat.</p>
+            <span class="text-xs text-blue-100 block mt-1">09:04</span>
+          </div>
+          <img src="Virgi JKT48 (2).jpeg" class="w-10 h-10 rounded-full" alt="me" />
+        </div>
+
+      </div>
+
+      <!-- Input -->
+      <div class="p-4 border-t flex items-center gap-3">
+        <input id="inputMsg" type="text" placeholder="Tulis pesan..." class="flex-1 p-3 border rounded-xl bg-gray-100 focus:outline-none" />
+        <button id="sendBtn" class="px-5 py-3 bg-blue-600 text-white rounded-xl hover:bg-blue-700">Kirim</button>
+      </div>
+
+    </div>
+
+  </main>
+
+  <script>
+    const sendBtn = document.getElementById('sendBtn');
+    const input = document.getElementById('inputMsg');
+    const messages = document.getElementById('messages');
+
+    function appendMessage(text, who='me'){
+      const wrap = document.createElement('div');
+      if(who === 'me'){
+        wrap.className = 'flex items-start gap-3 justify-end';
+        wrap.innerHTML = `
+          <div class="bg-blue-600 text-white p-3 rounded-2xl shadow max-w-xs">
+            <p>${text}</p>
+            <span class="text-xs text-blue-100 block mt-1">${new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}</span>
+          </div>
+          <img src="Virgi JKT48 (2).jpeg" class="w-10 h-10 rounded-full" />
+        `;
+      } else {
+        wrap.className = 'flex items-start gap-3';
+        wrap.innerHTML = `
+          <img src="image.png" class="w-10 h-10 rounded-2xl object-cover" />
+          <div class="bg-white p-3 rounded-2xl shadow max-w-xs">
+            <p>${text}</p>
+            <span class="text-xs text-gray-400 block mt-1">${new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}</span>
+          </div>
+        `;
+      }
+      messages.appendChild(wrap);
+      messages.scrollTop = messages.scrollHeight;
+    }
+
+    sendBtn.addEventListener('click', () => {
+      const val = input.value.trim();
+      if(!val) return;
+      appendMessage(val,'me');
+      input.value = '';
+
+      // demo auto-reply
+      setTimeout(()=> appendMessage('Terima kasih, saya cek ya.', 'them'), 800);
+    });
+
+    input.addEventListener('keydown', (e)=>{ if(e.key === 'Enter') sendBtn.click(); });
+  </script>
+</body>
+</html>

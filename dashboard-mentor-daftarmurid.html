@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daftar Murid | Dashboard Mentor</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <style>
+    .slide-in { animation: slideIn 0.6s ease forwards; opacity: 0; }
+    @keyframes slideIn {
+      0% { transform: translateY(40px); opacity: 0; }
+      100% { transform: translateY(0); opacity: 1; }
+    }
+  </style>
+</head>
+<body class="bg-gray-100 min-h-screen flex">
+
+  <!-- Sidebar -->
+  <aside class="w-64 bg-white shadow-xl p-6 hidden md:block">
+    <h2 class="text-2xl font-bold text-blue-600 mb-10">MyMentor</h2>
+    <nav class="space-y-4">
+      <a href="dashboard-mentor.html" class="block p-3 rounded-xl hover:bg-gray-100">Dashboard</a>
+      <a href="dashboard-mentor-jadwal.html" class="block p-3 rounded-xl hover:bg-gray-100">Jadwal Mengajar</a>
+      <a href="dashboard-mentor-daftarmurid.html" class="block p-3 rounded-xl bg-blue-50 text-blue-600 font-semibold">Daftar Murid</a>
+      <a href="dashboard-mentor-chat.html" class="block p-3 rounded-xl hover:bg-gray-100">Pesan</a>
+      <a href="dashboard-mentor-profil.html" class="block p-3 rounded-xl hover:bg-gray-100">Pengaturan Profil</a>
+      <a href="landing-page.html" class="block p-3 rounded-xl hover:bg-gray-100 text-red-600">Logout</a>
+    </nav>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="flex-1 p-6 slide-in">
+    <h1 class="text-3xl font-bold text-gray-800 mb-8">Daftar Murid</h1>
+
+    <!-- Grid daftar murid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+      <!-- Card Murid -->
+      <div class="bg-white p-6 rounded-2xl shadow hover:shadow-lg transition border border-gray-200">
+        <h3 class="text-xl font-semibold text-gray-800">Jeremy Nunuhitu</h3>
+        <p class="text-gray-500">Paket: Coding Dasar</p>
+        <button class="mt-4 w-full py-2 rounded-xl bg-blue-600 text-white font-semibold hover:bg-blue-500">Lihat Detail</button>
+      </div>
+
+      <div class="bg-white p-6 rounded-2xl shadow hover:shadow-lg transition border border-gray-200">
+        <h3 class="text-xl font-semibold text-gray-800">Kelvin</h3>
+        <p class="text-gray-500">Paket: Matematika SMA</p>
+        <button class="mt-4 w-full py-2 rounded-xl bg-blue-600 text-white font-semibold hover:bg-blue-500">Lihat Detail</button>
+      </div>
+
+      <div class="bg-white p-6 rounded-2xl shadow hover:shadow-lg transition border border-gray-200">
+        <h3 class="text-xl font-semibold text-gray-800">Faiz Majid</h3>
+        <p class="text-gray-500">Paket: Fisika Dasar</p>
+        <button class="mt-4 w-full py-2 rounded-xl bg-blue-600 text-white font-semibold hover:bg-blue-500">Lihat Detail</button>
+      </div>
+
+      <div class="bg-white p-6 rounded-2xl shadow hover:shadow-lg transition border border-gray-200">
+        <h3 class="text-xl font-semibold text-gray-800">Daniel</h3>
+        <p class="text-gray-500">Paket: Matematika</p>
+        <button class="mt-4 w-full py-2 rounded-xl bg-blue-600 text-white font-semibold hover:bg-blue-500">Lihat Detail</button>
+      </div>
+
+      <div class="bg-white p-6 rounded-2xl shadow hover:shadow-lg transition border border-gray-200">
+        <h3 class="text-xl font-semibold text-gray-800">Flora</h3>
+        <p class="text-gray-500">Paket: Bahasa Inggris</p>
+        <button class="mt-4 w-full py-2 rounded-xl bg-blue-600 text-white font-semibold hover:bg-blue-500">Lihat Detail</button>
+      </div>
+
+    </div>
+  </main>
+
+</body>
+</html>
